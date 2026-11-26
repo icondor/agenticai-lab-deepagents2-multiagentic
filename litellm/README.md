@@ -37,11 +37,3 @@ Interfața web a gateway-ului: http://localhost:4000/ui (cu master key).
 ## De ce o bază separată
 
 LiteLLM își gestionează singur schema cu Prisma. Documentația lor (nov 2026) spune că, la un rollback de imagine, migrarea șterge tabelele și coloanele pe care imaginea nu le cunoaște. Într-o bază comună cu aplicația, asta ar însemna `note`, `programari`, `decizii` și checkpoint-urile. Același server Postgres, altă bază: `litellm`.
-
-## De verificat la repetiție
-
-- Tag-ul imaginii: `v1.106.6` în `porneste.sh` (stabilă, 28 oct 2026; aceeași versiune cu care s-a verificat `lib/llm.ts` prin gateway, din pip). Linia LTS e `1.108.x`.
-- Că `porneste.sh` creează baza `litellm` (`docker exec pg16 createdb -U curs litellm`); dacă containerul sau userul tău au alt nume, creeaz-o manual.
-- Eroarea la buget depășit (pasul 4). Documentația LiteLLM: HTTP 422, `"type": "budget_exceeded"`, mesaj «Budget has been exceeded! Key=... Current cost: ..., Max budget: ...». Confirmă textul live.
-- LiteLLM si `pg16` sunt atasate la reteaua Docker `lab16`; gateway-ul foloseste DNS-ul `pg16`.
-- Prompt caching prin gateway: `enable_anthropic_prompt_caching: true` în `litellm_settings` (comentat în `config.yaml`) sau `cache_control_injection_points` pe model. Rulați același demo de două ori în 5 minute și căutați tokeni citiți din cache.
