@@ -1,0 +1,25 @@
+# .gitignore
+
+/node_modules
+/.next/
+/out/
+/build
+.DS_Store
+*.pem
+npm-debug.log*
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+
+# Ce scriu demo-urile pe disc
+/analiza/copie/
+/publicat/
+
+# Profilul cu cheia virtuala ramane in home, nu in proiect
+/litellm/llm_litellm
+/.lab16_toload
+
+# Materiale doar pentru trainer
+Ghid-Trainer-*.md
+*.[pP][pP][tT][xX]

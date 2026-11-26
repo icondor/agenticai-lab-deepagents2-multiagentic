@@ -1,0 +1,15 @@
+# ~/.llm_litellm   (copiaza fisierul in home: cp litellm/llm_litellm.exemplu ~/.llm_litellm)
+#
+# Inca un profil, alaturi de ~/.llm_anthropic, ~/.llm_gemini din Lab 1.
+# Cu el, aplicatia vorbeste cu gateway-ul in loc de provider. lib/llm.ts
+# ramane neschimbat: SDK-ul OpenAI citeste singur OPENAI_BASE_URL.
+#
+#   source ~/.llm_litellm && pnpm dev       prin gateway
+#   source ~/.llm_anthropic && pnpm dev     inapoi, direct la Anthropic
+
+export LLM_PROVIDER=openai                         # gateway-ul vorbeste formatul OpenAI
+export OPENAI_BASE_URL=http://localhost:4000/v1    # SDK-ul OpenAI citeste singur variabila
+export OPENAI_API_KEY=sk-...                       # cheia VIRTUALA (bash litellm/chei.sh creeaza)
+export OPENAI_MODEL=redactie-ieftin                # aliasul din litellm/config.yaml
+unset MODEL_IEFTIN                                 # altfel researcher-ul cere un model pe care cheia nu-l are
+export LLM_MAX_RETRIES=0                           # bugetul depasit (422) apare imediat, nu dupa 6 reincercari (~80 s)

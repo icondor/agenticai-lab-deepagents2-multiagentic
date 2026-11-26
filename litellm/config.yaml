@@ -1,0 +1,43 @@
+# litellm/config.yaml
+#
+# Configurarea gateway-ului LiteLLM pentru demo4.
+# Fiecare intrare din model_list: un ALIAS (model_name), cerut de aplicatie,
+# si modelul REAL din spate (litellm_params.model). Aplicatia nu stie ce
+# provider e in spate; stie doar aliasul.
+#
+# Cheile reale NU stau in fisier: "os.environ/NUME" inseamna «citeste
+# variabila NUME din mediu». In docker run, -e NUME o copiaza din shell-ul
+# tau, adica din profilul incarcat cu source.
+
+model_list:
+  # model_name = aliasul cerut de aplicatie (OPENAI_MODEL din ~/.llm_litellm)
+  - model_name: redactie-ieftin
+    litellm_params:
+      model: anthropic/claude-haiku-4-5
+      # cheia reala, citita din mediu
+      api_key: os.environ/ANTHROPIC_API_KEY
+
+  # Demo4, pasul 5: comenteaza blocul de mai sus, decomenteaza-l pe acesta,
+  # apoi `docker restart litellm`. Aplicatia nu se schimba deloc.
+  # - model_name: redactie-ieftin
+  #   litellm_params:
+  #     model: gemini/gemini-2.5-flash
+  #     api_key: os.environ/GOOGLE_API_KEY
+
+  - model_name: redactie-alt-provider
+    litellm_params:
+      model: gemini/gemini-2.5-flash
+      api_key: os.environ/GOOGLE_API_KEY
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  # Baza «litellm», separata de baza aplicatiei (vezi porneste.sh).
+  database_url: os.environ/DATABASE_URL
+
+# Prompt caching prin gateway (slide «Cost si caching»): prin gateway, modelul
+# e ChatOpenAI, deci createDeepAgent nu mai pune singur cache_control.
+# Documentatia LiteLLM (nov 2026) descrie un comutator pentru tot gateway-ul,
+# valabil si pe /chat/completions. NEVERIFICAT: decomenteaza, ruleaza acelasi
+# demo de doua ori in 5 minute si cauta tokeni cache_read in raspuns.
+# litellm_settings:
+#   enable_anthropic_prompt_caching: true

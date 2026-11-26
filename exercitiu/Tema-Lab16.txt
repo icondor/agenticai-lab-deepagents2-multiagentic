@@ -1,0 +1,46 @@
+TEMA LAB 16: UN FACT-CHECKER CARE POATE DOAR CITI
+==================================================
+
+PROBLEMA
+Redactia publica uneori cifre care nu apar in surse. Vrem un subagent care
+verifica articolul fata de surse INAINTE de aprobare si care NU poate
+modifica nimic: nici articolul, nici notele, nici altceva.
+
+CE CONSTRUITI
+Redactia din demo1 (lib/redactie/agent.ts), cu un al treilea subagent.
+
+UNDE LUCRATI
+lib/redactie/agent.ts, in subagentiRedactie (sau o copie a ei),
+si lib/redactie/prompturi.ts, in promptul editorului.
+
+CE FACETI
+TODO 1  Declarati subagentul fact-checker: name, description, systemPrompt,
+        tools: [cautaSurse]. Descrierea spune CAND sa fie chemat
+        («dupa ce writer-ul a scris articolul, inainte de publicare»).
+TODO 2  In promptul editorului, un pas nou intre writer si verificare:
+        «Cere fact-checker-ului sa verifice /articole/articol.md.»
+TODO 3  Permissions pe subagent (campul permissions din obiectul lui):
+        citire permisa peste tot, scriere interzisa peste tot.
+        Atentie la ordine: prima regula care se potriveste decide.
+
+DOVADA (din pagina /redactie)
+1. Pasii: editorul cheama «task: fact-checker» dupa writer.
+2. Raportul fact-checker-ului (raspunsul lui final) listeaza cifrele din
+   articol si sursa fiecareia, sau spune ce cifra nu are sursa.
+3. Cereti-i in prompt, ca test, sa-si salveze raportul in /verificare.md:
+   scrierea trebuie refuzata cu «permission denied».
+
+BONUS (leaga blocul B)
+In demo3, trimiteti webhook-ul pentru aceeasi nota de doua ori si aratati
+ca fact-checker-ul ruleaza o singura data.
+
+INDICII
+- Daca editorul nu cheama fact-checker-ul, problema e aproape mereu
+  descrierea: e prea vaga («verifica lucruri»). Editorul vede DOAR name si
+  description.
+- Permissions pe subagent NU se adauga la cele ale editorului: le INLOCUIESC.
+  Pentru fact-checker e bine asa («deny write /**» acopera tot), dar tineti
+  minte pentru alti subagenti.
+- Rezolvarea, verificata cu modelul fals (pnpm verifica, A4): exercitiu/referinta.ts.
+
+TERMEN: Lab 18, 2 decembrie.
